@@ -21,12 +21,15 @@ Most recently I was a Senior Software Engineer at Buyers Edge Platform on **Back
   - **Quality:** 1,800+ automated tests, Lighthouse 99/100, and a 219-entry materials library sourced from manufacturers' data sheets.
   - **Deploys:** keyless, approval-gated deploys to EC2, with staging and automatic rollback, for about $13 a month.
   - **Docs:** read the [case study](https://github.com/AaronFilson/glazecalc/blob/master/docs/case-study.md) and the [decision records](https://github.com/AaronFilson/glazecalc/tree/master/docs/adr).
+  - **Packages:** [`glazecalc-core`](https://github.com/AaronFilson/glazecalc-core) (stateless chemistry core) and [`glazecalc-catalog`](https://github.com/AaronFilson/glazecalc-catalog) (oxides, cones, limits, densities, and standard materials).
 - **[Updraft Pottery Studio](https://updraftpotterystudio.com)** ([repo](https://github.com/AaronFilson/updraftwebsite)): a live shop for a Tacoma ceramics studio that takes real Square payments.
   - **Front end:** a fast static site with its own image pipeline.
   - **Shop:** serverless Lambda APIs with stock-aware checkout. In a load test, 12 simultaneous buyers tried for one piece and exactly one was charged.
   - **Infrastructure:** S3 and CloudFront defined as code, with staging and production stages.
 - **[Glaze Vault](https://github.com/AaronFilson/glaze-vault)** (early development): an encrypted desktop app for studios with proprietary glaze recipes, with teams and roles, built with Tauri 2, a Rust core (SQLCipher, Argon2id), and React 19. A LAN host syncs offline replicas, including Android and iOS phones, with signed revisions and an audit log.
 - **[Omnifilter](https://omnifilter-3uthre4zva-uc.a.run.app)** ([repo](https://github.com/ocgears/omnifilter)): a 2016 team project I revived as a GPU photo-filter app, live on Google Cloud Run. It has OpenCL kernels in a C++ Node addon, plus WebGPU and WebGL2 engines for live in-browser previews, even on the camera.
+- **[Kilnscrub](https://github.com/AaronFilson/kilnscrub)**: pure-Go exhaust scrubber designer, CAD/BOM build-packet exporter, and PID safety controller for urban wood, gas, soda, and salt kilns.
+- **[Ceramic Material Assay](https://github.com/AaronFilson/detective-ceramic-ingredient-tailor)**: Rails + PostGIS workbench that estimates oxide compositions and UMF for wild clays, rocks, and wood ash, exporting directly to Glazecalc and Glaze Vault.
 - **[Kilndesigner](https://github.com/AaronFilson/kilndesigner)** (early development): describe a kiln and get its heat loss, element or burner sizing, the cost of each firing, masonry checks for its arches and domes, a 3D model, and buildable plans, with the working and sources for every number. Python (FastAPI, SciPy, Cantera, build123d) with a React Three Fiber viewer, plus an MCP server that returns the working behind each answer.
 
 #### How I work with AI
