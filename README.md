@@ -1,50 +1,75 @@
 ### Hi, I'm Aaron 👋
 
-Senior full stack engineer in Tacoma, WA. I build production web apps in **Java/Spring Boot**, **Angular**, and **TypeScript/Node**, and I run them on **AWS**, **Google Cloud**, and **Azure**. I'm open to remote senior engineering roles.
+Senior full stack engineer in Tacoma, WA. I build production web apps in **Java/Spring Boot**, **Angular**, **React**, and **TypeScript/Node** — plus systems and scientific tools in **Python**, **Go**, **Rust**, and **Ruby on Rails** — and ship them on **AWS**, **Google Cloud**, and **Azure**. I'm open to remote senior engineering roles.
 
-Most recently I was a Senior Software Engineer at Buyers Edge Platform on **Back Office**, a restaurant operations and accounting SaaS used by 4,000+ restaurants. There I designed the data model that turns POS data from about 25 systems into accounting views operators can trust.
+Most recently I was a Senior Software Engineer at Buyers Edge Platform on **Back Office**, a restaurant operations and accounting SaaS used by 4,000+ restaurants (including half of the top 100 US chains). There I designed the data model that turns POS data from ~25 systems into accounting-ready views operators can trust.
 
-#### What I'm building
+#### Live & Flagship Projects
 
-- **[Studio Manager](https://github.com/AaronFilson/studiomanager)** (dev environment on Azure): an open-source platform that runs a community pottery studio, from pieces and kilns to firing fees, scheduling, supplies, maintenance, and a glaze book.
+| Project | Live / Repo | Core Stack | Highlights |
+| --- | --- | --- | --- |
+| **Studio Manager** | [repo](https://github.com/AaronFilson/studiomanager) *(dev on Azure)* | Java 25, Spring Boot 4.1, Spring Modulith, PostgreSQL 18, React 19, Expo | Multi-tenant SaaS, RLS + `@TenantId`, double-entry ledger, Kafka outbox, MCP OAuth 2.1, multi-LLM invoice eval |
+| **Glazecalc** | [glazecalcapp.com](https://glazecalcapp.com) · [repo](https://github.com/AaronFilson/glazecalc) | Angular 22, Node 24/Express 5, MongoDB 9, AWS | 57 live languages, ~11,500 SSG pages, PWA, MCP Registry + OAuth 2.1, 3,950+ tests, Observatory A+ |
+| **DCI Tailor** | [dci-tailor.glazecalcapp.com](https://dci-tailor.glazecalcapp.com) · [repo](https://github.com/AaronFilson/detective-ceramic-ingredient-tailor) | Ruby 3.3, Rails 8.1, PostgreSQL 16/PostGIS 3.4, Leaflet | 7-tier spatial geostatistics across 20+ global OGC/WFS surveys, verified on 10 NIST/USGS standards |
+| **Updraft Pottery Studio** | [updraftpotterystudio.com](https://updraftpotterystudio.com) · [repo](https://github.com/AaronFilson/updraftwebsite) | AWS Lambda, S3, CloudFront OAC, Square APIs | Serialized concurrency-1 checkout proven in 12-buyer contention load test, AVIF/WebP pipeline |
+| **Glaze Vault** | [repo](https://github.com/AaronFilson/glaze-vault) *(pre-release)* | Tauri 2, Rust (SQLCipher, Argon2id, HPKE), React 19 | Offline-first encrypted desktop/mobile (iOS & Android), Ed25519 audit logs, TLS 1.3 + SPAKE2 LAN sync |
+| **Omnifilter** | [Cloud Run](https://omnifilter-3uthre4zva-uc.a.run.app) · [repo](https://github.com/ocgears/omnifilter) | C++/OpenCL, WebGPU, WebGL2, Angular 22, Node.js | 57 GPU photo filters, live camera & reaction-diffusion/ripple animations, Web Worker GIF89a encoder |
+| **Kilndesigner** | [repo](https://github.com/AaronFilson/kilndesigner) *(v2)* | Python, FastAPI, SciPy, Cantera, build123d, React Three Fiber | Validated on 52 reference kilns; heat loss, elements/burners, masonry statics, 3D STEP/GLB, DXF & PDF plans |
+| **Kilnscrub** | [repo](https://github.com/AaronFilson/kilnscrub) | Go 1.24, Next.js 15, React 19, Three.js, Modbus RTU | Zero-runtime-dep scrubber designer, CAD/BOM exporter, 3D/2D studio, closed-loop PID safety controller |
+
+Shared open-source chemistry libraries powering **Glazecalc**, **Glaze Vault**, and **Studio Manager**: [`glazecalc-core`](https://github.com/AaronFilson/glazecalc-core) (zero-dependency TypeScript, 98%+ branch coverage) and [`glazecalc-catalog`](https://github.com/AaronFilson/glazecalc-catalog) (100% test coverage, verified identically across Node, JavaScriptCore, and SpiderMonkey).
+
+#### Enterprise SaaS & Live Web Apps
+
+- **[Studio Manager](https://github.com/AaronFilson/studiomanager)** *(dev environment on Azure)*: an open-source multi-tenant platform that runs a community pottery studio, from pieces and kilns to firing fees, scheduling, supplies, maintenance, and an offline-capable glaze book with Glazecalc sync.
   - **Backend:** Spring Boot 4.1 on Java 25, a Spring Modulith modular monolith with test-verified module boundaries, and an OpenAPI-first contract that fails the build on drift.
-  - **Data:** PostgreSQL 18 row-level security plus Hibernate `@TenantId` for tenant isolation, and a double-entry ledger the database keeps balanced. Owners configure their own roles and permissions.
-  - **Events:** a transactional outbox for email, signed webhooks, and domain events streamed to Kafka; background jobs run as their own system principal.
-  - **AI:** an MCP server on the official Java SDK, where an assistant reads freely but its changes wait as proposals for staff to approve. Supplier invoices are read by Claude, Google Document AI, or Azure Document Intelligence, with an eval set and a side-by-side comparison.
-  - **Clients:** a React 19 web app and an Expo mobile app on one generated TypeScript client, with Microsoft Entra External ID and GitHub sign-in.
-  - **Delivery:** CI deploys every merge to Azure Container Apps through Terraform and keyless OIDC, then runs a Playwright smoke test. There's a seeded demo studio, Error Prone with NullAway and `-Werror`, Testcontainers against PostgreSQL and Kafka, a threat model, and 24 decision records.
+  - **Data & Isolation:** PostgreSQL 18 row-level security bound per transaction from a Java 25 `ScopedValue`, plus Hibernate `@TenantId` on writes behind a startup bypass guard, and a double-entry ledger the database keeps balanced. Owners configure their own roles and permissions.
+  - **Events:** a transactional outbox for email, SSRF-safe signed webhooks, and domain events streamed to Kafka; background jobs run as a system principal with a role ceiling.
+  - **AI & Invoices:** an MCP server on the official Java SDK (personal API tokens and OAuth 2.1 via a Spring Authorization Server bridge), where an assistant reads freely and changes wait as proposals for staff to approve. Supplier invoices are read by Claude, Google Document AI (workload identity federation), or Azure Document Intelligence behind one interface, with an eval set and side-by-side comparison.
+  - **Clients & Delivery:** React 19 web and Expo mobile clients share one generated TypeScript client, with Microsoft Entra External ID and GitHub sign-in. CI deploys every merge to Azure Container Apps via Terraform and keyless OIDC (passwordless managed-identity DB access, JVM AOT cache, Playwright smoke test, seeded demo studio), backed by Error Prone/NullAway (`-Werror`), Testcontainers, JaCoCo, CodeQL, a threat model, and 26 ADRs.
 - **[Glazecalc](https://glazecalcapp.com)** ([repo](https://github.com/AaronFilson/glazecalc)): a free glaze chemistry calculator for potters. I revived a 2017 AngularJS app as a maintained product:
-  - **Stack:** Angular 22, a TypeScript Node 24/Express 5 API, and MongoDB.
-  - **Languages:** translated into 57 languages, including right-to-left Arabic and Urdu, with about 11,500 prerendered public pages. It also works offline.
-  - **AI assistants:** an [MCP server](https://glazecalcapp.com/mcp), listed in the [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.glazecalcapp/glazecalc) as `com.glazecalcapp/glazecalc`, so Claude, Copilot, Cursor, and Gemini can run the chemistry. Apps reach your own records only with your consent, through Glazecalc's own OAuth authorization server or an access token you make, read-only unless you allow changes; you can have each change wait for your approval, and see, put back, or revoke what any app did.
-  - **Security:** Google, GitHub, and Microsoft sign-in (OAuth 2.0/OIDC with PKCE), plus optional two-step sign-in with passkeys, authenticator apps, and recovery codes.
-  - **Quality:** 3,800+ automated tests covering 99% of the Angular app and 98% of the server, CodeQL, Lighthouse 99/100 on desktop and an A+ from Mozilla's HTTP Observatory, all checked in CI on every pull request, and a 219-entry materials library sourced from manufacturers' data sheets.
-  - **Deploys:** keyless, approval-gated deploys to EC2, with staging and automatic rollback, for about $13 a month.
-  - **Docs:** read the [case study](https://github.com/AaronFilson/glazecalc/blob/master/docs/case-study.md) and the [decision records](https://github.com/AaronFilson/glazecalc/tree/master/docs/adr).
-  - **Packages:** [`glazecalc-core`](https://github.com/AaronFilson/glazecalc-core) (stateless chemistry core) and [`glazecalc-catalog`](https://github.com/AaronFilson/glazecalc-catalog) (oxides, cones, limits, densities, and standard materials).
-- **[Updraft Pottery Studio](https://updraftpotterystudio.com)** ([repo](https://github.com/AaronFilson/updraftwebsite)): a live shop for a Tacoma ceramics studio that takes real Square payments.
-  - **Front end:** a fast static site with its own image pipeline.
-  - **Shop:** serverless Lambda APIs with stock-aware checkout. In a load test, 12 simultaneous buyers tried for one piece and exactly one was charged.
-  - **Infrastructure:** S3 and CloudFront defined as code, with staging and production stages.
-- **[Glaze Vault](https://github.com/AaronFilson/glaze-vault)** (early development): an encrypted desktop app for studios with proprietary glaze recipes, with teams and roles, built with Tauri 2, a Rust core (SQLCipher, Argon2id), and React 19. A LAN host syncs offline replicas, including Android and iOS phones, with signed revisions and an audit log.
-- **[Omnifilter](https://omnifilter-3uthre4zva-uc.a.run.app)** ([repo](https://github.com/ocgears/omnifilter)): a 2016 team project I revived as a GPU photo-filter app, live on Google Cloud Run. It has OpenCL kernels in a C++ Node addon, plus WebGPU and WebGL2 engines for live in-browser previews, even on the camera.
-- **[Kilnscrub](https://github.com/AaronFilson/kilnscrub)**: pure-Go exhaust scrubber designer, CAD/BOM build-packet exporter, and PID safety controller for urban wood, gas, soda, and salt kilns.
-- **[Ceramic Material Assay](https://github.com/AaronFilson/detective-ceramic-ingredient-tailor)**: Rails + PostGIS workbench that estimates oxide compositions and UMF for wild clays, rocks, and wood ash, exporting directly to Glazecalc and Glaze Vault.
-- **[Kilndesigner](https://github.com/AaronFilson/kilndesigner)** (early development): describe a kiln and get its heat loss, element or burner sizing, the cost of each firing, masonry checks for its arches and domes, a 3D model, and buildable plans, with the working and sources for every number. Python (FastAPI, SciPy, Cantera, build123d) with a React Three Fiber viewer, plus an MCP server that returns the working behind each answer.
+  - **Stack:** Angular 22 (standalone, signals, zoneless), a TypeScript Node 24/Express 5 API, and MongoDB 9, backed by extracted packages [`glazecalc-core`](https://github.com/AaronFilson/glazecalc-core) and [`glazecalc-catalog`](https://github.com/AaronFilson/glazecalc-catalog).
+  - **Reach:** translated into 57 live languages, including right-to-left Arabic and Urdu, with ~11,500 prerendered public pages (SSG), offline PWA support, and a 219-entry materials library sourced from manufacturers' data sheets.
+  - **AI assistants:** a stateless [MCP server](https://glazecalcapp.com/assistants) listed in the [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.glazecalcapp/glazecalc) as `com.glazecalcapp/glazecalc`, so Claude, Copilot, Cursor, and Gemini can run the chemistry. Apps reach your own records only with your consent through Glazecalc's own OAuth 2.1 authorization server or a revocable access token (read-only unless you allow changes, with optional approval per change and audit/rollback), checked against the official MCP conformance suite in CI.
+  - **Security & quality:** Google, GitHub, and Microsoft OAuth 2.0/OIDC sign-in with PKCE, optional WebAuthn passkeys, TOTP MFA, and recovery codes; graded **A+** on Mozilla's HTTP Observatory, with an SBOM and signed SLSA build provenance. Backed by 3,950+ tests (97% server / 99% client coverage, 350+ Playwright + axe WCAG 2.2 AA tests), Lighthouse 98/100/100/100, and keyless approval-gated AWS deploys with rollback (~$13/mo).
+  - **Docs:** read the [case study](https://github.com/AaronFilson/glazecalc/blob/master/docs/case-study.md) and the [31 decision records](https://github.com/AaronFilson/glazecalc/tree/master/docs/adr).
+  - **Packages:** [`glazecalc-core`](https://github.com/AaronFilson/glazecalc-core) (stateless glaze and clay-body chemistry core) and [`glazecalc-catalog`](https://github.com/AaronFilson/glazecalc-catalog) (oxides, cones, limits, densities, expansion, and standard materials).
+- **[DCI Tailor / Ceramic Material Assay](https://dci-tailor.glazecalcapp.com)** ([repo](https://github.com/AaronFilson/detective-ceramic-ingredient-tailor)): an open-source geochemical inference, petrology, and GIS workbench for wild clays, rocks, and wood ash built with Ruby 3.3, Rails 8.1, PostgreSQL 16 + PostGIS 3.4, and Leaflet. Uses 7-tier compositional spatial geostatistics across 20+ global OGC/WFS geological and soil surveys (USGS, Macrostrat, BGS, EGDI, GSJ, GA, GNS, USDA SSURGO, SoilGrids, MERIT-Hydro), self-verifies against 10 NIST/USGS Certified Reference Materials, and exports directly to Glazecalc, Glaze Vault, Digitalfire Insight XML, GeoJSON, CSV, and BibTeX.
+- **[Updraft Pottery Studio](https://updraftpotterystudio.com)** ([repo](https://github.com/AaronFilson/updraftwebsite)): a live shop for a Tacoma ceramics studio that takes real Square payments. Features a build-time AVIF/WebP image pipeline, private S3 + `AWS_IAM` Lambda Function URLs behind CloudFront OAC, and a serialized concurrency-1 checkout Lambda proven under a 12-buyer live contention test, with staging and production CloudFormation IaC and Lighthouse 98–100.
+
+#### Desktop, Systems, GPU & Engineering Tools
+
+- **[Glaze Vault](https://github.com/AaronFilson/glaze-vault)** *(pre-release, feature-complete)*: an encrypted offline-first desktop and mobile app for studios with proprietary recipes, built with Tauri 2, a Rust core (SQLCipher, Argon2id, XChaCha20-Poly1305, HPKE RFC 9180, Ed25519-signed revisions, chained audit logs), and React 19 sharing `@glazecalc/core`. Includes a blind LAN host (`hostd`) syncing desktop, Android, and iOS replicas over TLS 1.3 and SPAKE2 pairing.
+- **[Omnifilter](https://omnifilter-3uthre4zva-uc.a.run.app)** ([repo](https://github.com/ocgears/omnifilter)): a 2016 team project revived as a GPU photo-filter app live on Google Cloud Run — 57 filters implemented as OpenCL kernels in a C++ Node.js addon (with SHA-256-verified prebuilds), plus WebGPU and WebGL2 engines running identical filter plans on live camera feeds, stepped reaction-diffusion/water-ripple animations, and a dependency-free Web Worker GIF89a encoder.
+- **[Kilndesigner](https://github.com/AaronFilson/kilndesigner)** *(v2)*: a Python kiln-engineering platform (FastAPI, SciPy, Cantera, build123d, Typst, PostgreSQL, Valkey/arq) with a React Three Fiber 3D viewer and MCP server. Validated against 52 reference kilns for ASTM C680 heat loss, Kanthal elements, Ward gas burners, Cantera hybrid combustion, and masonry arch/dome statics, outputting unified 3D STEP/GLB, DXF, and PDF plans with sources and working for every number.
+- **[Kilnscrub](https://github.com/AaronFilson/kilnscrub)**: a pure-Go 1.24 zero-dependency kiln exhaust scrubber designer, CAD/BOM (`.stl`/`.dxf`/`.zip`) build-packet exporter, embedded Next.js 15 / React 19 + Three.js 3D/2D studio, and active closed-loop PID + fail-safe safety controller (`Modbus RTU`, SSE telemetry, Cypress + Go E2E CI).
+
+#### Related pottery projects
+
+An open-source ceramics toolset built alongside [Updraft Pottery Studio](https://updraftpotterystudio.com) ([repo](https://github.com/AaronFilson/updraftwebsite)):
+
+- **Glaze & Clay Chemistry:** [Glazecalc](https://glazecalcapp.com) ([repo](https://github.com/AaronFilson/glazecalc)) · [`glazecalc-core`](https://github.com/AaronFilson/glazecalc-core) · [`glazecalc-catalog`](https://github.com/AaronFilson/glazecalc-catalog) · [`glaze-vault`](https://github.com/AaronFilson/glaze-vault) · [Ceramic Material Assay (DCI Tailor)](https://github.com/AaronFilson/detective-ceramic-ingredient-tailor)
+- **Kiln Engineering:** [`kilndesigner`](https://github.com/AaronFilson/kilndesigner) · [`kilnscrub`](https://github.com/AaronFilson/kilnscrub)
+- **Community Studio Ops:** [`studiomanager`](https://github.com/AaronFilson/studiomanager)
 
 #### How I work with AI
 
-I use Claude Code every day as a directed coding agent, with guardrails:
+I direct coding agents (Claude Code) every day across 10+ repositories in 6 languages, with engineering guardrails:
 
-- Plans and decision records come before code.
+- Architecture decision records (ADRs), threat models, and written plans come before code.
 - Security-sensitive work gets an adversarial review.
-- Every change runs through tests and CI gates (CodeQL, axe, Lighthouse) before an approved deploy.
+- Every change passes automated tests and CI gates (CodeQL, axe accessibility, Lighthouse budgets, live synthetic checks) before an approved deploy.
 
-I've also built AI agents at company hackathons.
+I've also built AI agents and agent-building tooling at company hackathons.
 
 #### Tools I use
 
-Java · Spring Boot · Spring Modulith · Hibernate · Angular · React · TypeScript · Node.js · Python · FastAPI · Rust · MySQL · PostgreSQL · MongoDB · Redis · Kafka · AWS (EC2, S3, Lambda, CloudFront, CloudFormation/SAM) · Google Cloud Run · Azure Container Apps · Terraform · Docker · GitHub Actions · Playwright · JUnit · Testcontainers · MCP · Claude API
+- **Languages:** Java (17, 25), TypeScript, JavaScript, SQL, Python, Go, Rust, Ruby, C++
+- **Frameworks & Web:** Spring Boot 4, Spring Modulith, Hibernate/JPA, Angular 22, React 19, Next.js, Expo/React Native, Node.js/Express, FastAPI, Ruby on Rails 8, Tauri 2
+- **Data & Messaging:** PostgreSQL (RLS, PostGIS), MySQL, DB2, MongoDB, Redis, Kafka
+- **Cloud & DevOps:** AWS (EC2, S3, Lambda, CloudFront, CloudFormation/SAM, SSM), Azure Container Apps, Google Cloud Run, Terraform, Docker, GitHub Actions, CircleCI
+- **Security & AI:** OAuth 2.0/2.1 & OIDC (PKCE), WebAuthn passkeys, Entra ID, SQLCipher/Argon2id, SLSA/SBOM, MCP servers & OAuth 2.1, Claude API, Document AI
+- **Testing & Quality:** JUnit, Testcontainers, JaCoCo, Error Prone/NullAway, pytest, Vitest, Playwright, Cypress, axe, Lighthouse, k6, CodeQL, OpenTelemetry
 
 #### Off the keyboard
 
