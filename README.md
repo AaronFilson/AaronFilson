@@ -8,7 +8,7 @@ Most recently I was a Senior Software Engineer at Buyers Edge Platform on **Back
 
 | Project | Live / Repo | Core Stack | Highlights |
 | --- | --- | --- | --- |
-| **Studio Manager** | [repo](https://github.com/AaronFilson/studiomanager) *(dev on Azure)* | Java 25, Spring Boot 4.1, Spring Modulith, PostgreSQL 18, React 19, Expo | Multi-tenant SaaS, RLS + `@TenantId`, double-entry ledger, Kafka outbox, MCP OAuth 2.1, multi-LLM invoice eval |
+| **Studio Manager** | [studiomanager.glazecalcapp.com](https://studiomanager.glazecalcapp.com) · [repo](https://github.com/AaronFilson/studiomanager) | Java 25, Spring Boot 4.2, Spring Modulith, PostgreSQL 18, React 19, Expo | Multi-tenant SaaS, RLS + `@TenantId`, double-entry ledger, Kafka outbox, MCP OAuth 2.1, multi-LLM invoice eval |
 | **Glazecalc** | [glazecalcapp.com](https://glazecalcapp.com) · [repo](https://github.com/AaronFilson/glazecalc) | Angular 22, Node 24/Express 5, MongoDB 9, AWS | 57 live languages, ~11,500 SSG pages, PWA, MCP Registry + OAuth 2.1, 3,950+ tests, Observatory A+ |
 | **DCI Tailor** | [dci-tailor.glazecalcapp.com](https://dci-tailor.glazecalcapp.com) · [repo](https://github.com/AaronFilson/detective-ceramic-ingredient-tailor) | Ruby 3.3, Rails 8.1, PostgreSQL 16/PostGIS 3.4, Leaflet | 7-tier spatial geostatistics across 20+ global OGC/WFS surveys, verified on 10 NIST/USGS standards |
 | **Updraft Pottery Studio** | [updraftpotterystudio.com](https://updraftpotterystudio.com) · [repo](https://github.com/AaronFilson/updraftwebsite) | AWS Lambda, S3, CloudFront OAC, Square APIs | Serialized concurrency-1 checkout proven in 12-buyer contention load test, AVIF/WebP pipeline |
@@ -21,8 +21,8 @@ Shared open-source chemistry libraries powering **Glazecalc**, **Glaze Vault**, 
 
 #### Enterprise SaaS & Live Web Apps
 
-- **[Studio Manager](https://github.com/AaronFilson/studiomanager)** *(dev environment on Azure)*: an open-source multi-tenant platform that runs a community pottery studio, from pieces and kilns to firing fees, scheduling, supplies, maintenance, and an offline-capable glaze book with Glazecalc sync.
-  - **Backend:** Spring Boot 4.1 on Java 25, a Spring Modulith modular monolith with test-verified module boundaries, and an OpenAPI-first contract that fails the build on drift.
+- **[Studio Manager](https://studiomanager.glazecalcapp.com)** ([repo](https://github.com/AaronFilson/studiomanager)): an open-source multi-tenant platform that runs a community pottery studio, from pieces and kilns to firing fees, scheduling, supplies, maintenance, and an offline-capable glaze book with Glazecalc sync.
+  - **Backend:** Spring Boot 4.2 on Java 25, a Spring Modulith modular monolith with test-verified module boundaries, and an OpenAPI-first contract that fails the build on drift.
   - **Data & Isolation:** PostgreSQL 18 row-level security bound per transaction from a Java 25 `ScopedValue`, plus Hibernate `@TenantId` on writes behind a startup bypass guard, and a double-entry ledger the database keeps balanced. Owners configure their own roles and permissions.
   - **Events:** a transactional outbox for email, SSRF-safe signed webhooks, and domain events streamed to Kafka; background jobs run as a system principal with a role ceiling.
   - **AI & Invoices:** an MCP server on the official Java SDK (personal API tokens and OAuth 2.1 via a Spring Authorization Server bridge), where an assistant reads freely and changes wait as proposals for staff to approve. Supplier invoices are read by Claude, Google Document AI (workload identity federation), or Azure Document Intelligence behind one interface, with an eval set and side-by-side comparison.
@@ -50,7 +50,7 @@ An open-source ceramics toolset built alongside [Updraft Pottery Studio](https:/
 
 - **Glaze & Clay Chemistry:** [Glazecalc](https://glazecalcapp.com) ([repo](https://github.com/AaronFilson/glazecalc)) · [`glazecalc-core`](https://github.com/AaronFilson/glazecalc-core) · [`glazecalc-catalog`](https://github.com/AaronFilson/glazecalc-catalog) · [`glaze-vault`](https://github.com/AaronFilson/glaze-vault) · [Ceramic Material Assay (DCI Tailor)](https://github.com/AaronFilson/detective-ceramic-ingredient-tailor)
 - **Kiln Engineering:** [`kilndesigner`](https://github.com/AaronFilson/kilndesigner) · [`kilnscrub`](https://github.com/AaronFilson/kilnscrub)
-- **Community Studio Ops:** [`studiomanager`](https://github.com/AaronFilson/studiomanager)
+- **Community Studio Ops:** [Studio Manager](https://studiomanager.glazecalcapp.com) ([repo](https://github.com/AaronFilson/studiomanager))
 
 #### How I work with AI
 
